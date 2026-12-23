@@ -344,8 +344,8 @@ function applyLanguage(language) {
   document.title = `${currentLanguage === "th" ? "คุตบะห์" : "Khutbah"} — ${t("brand.tagline")}`;
   document.querySelector('meta[name="description"]').content = t("hero.description");
   document.querySelector("#language-select").value = currentLanguage;
-  document.querySelector("#submit-description").textContent = t(backendMisconfigured ? "submit.configurationDescription" : backendConfigured ? "submit.remoteDescription" : "submit.description");
-  document.querySelector("#form-note").textContent = t(backendMisconfigured ? "form.configurationNote" : backendConfigured ? "form.remoteNote" : "form.localNote");
+  document.querySelector("#submit-description").dataset.i18n = backendMisconfigured ? "submit.configurationDescription" : backendConfigured ? "submit.remoteDescription" : "submit.description";
+  document.querySelector("#form-note").dataset.i18n = backendMisconfigured ? "form.configurationNote" : backendConfigured ? "form.remoteNote" : "form.localNote";
   document.querySelector("#backend-notice").hidden = backendConfigured || backendMisconfigured;
   translateDom();
   renderCategories();

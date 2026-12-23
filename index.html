@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f5ef">
+    <meta name="description" content="คลังคุตบะห์วันศุกร์ ค้นหา อ่าน และจัดพิมพ์คุตบะห์ได้ตามต้องการ">
+    <title>คุตบะห์ — คลังคุตบะห์วันศุกร์</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="backend-config.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="คุตบะห์ กลับหน้าแรก" data-i18n-aria="brand.home">
+        <span class="brand-mark" aria-hidden="true">خ</span>
+        <span class="brand-copy">
+          <strong data-i18n="brand.name">คุตบะห์</strong>
+          <span data-i18n="brand.tagline">คลังคุตบะห์วันศุกร์</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="เมนูหลัก" data-i18n-aria="nav.label">
+        <a class="nav-link active" href="#library" data-i18n="nav.library">คุตบะห์ทั้งหมด</a>
+        <a class="nav-link" href="#categories" data-i18n="nav.categories">หมวดหมู่</a>
+        <a class="nav-link" href="#about" data-i18n="nav.about">เกี่ยวกับคลัง</a>
+      </nav>
+      <label class="language-control">
+        <span class="sr-only" data-i18n="language.label">ภาษา</span>
+        <select id="language-select" aria-label="เลือกภาษา" data-i18n-aria="language.label">
+          <option value="th">ไทย</option>
+          <option value="ms">Bahasa Melayu</option>
+        </select>
+      </label>
+      <button class="button button-dark header-submit" type="button" data-open-submit>
+        <span aria-hidden="true">＋</span><span data-i18n="nav.submit">ส่งคุตบะห์</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-pattern" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="hero.eyebrow">คลังความรู้เพื่อชุมชนมุสลิม</span></p>
+          <h1 id="hero-title"><span data-i18n="hero.title">เตรียมคุตบะห์ที่มีคุณค่า</span><br><span data-i18n="hero.subtitle">แบ่งปันความรู้สู่ชุมชน</span></h1>
+          <p class="hero-description" data-i18n="hero.description">รวบรวมคุตบะห์วันศุกร์ที่คัดสรรแล้ว ค้นหาแรงบันดาลใจ อ่านสะดวก และจัดพิมพ์พร้อมใช้</p>
+          <form class="hero-search" id="search-form" role="search">
+            <label class="sr-only" for="search-input" data-i18n="search.label">ค้นหาคุตบะห์</label>
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="search-input" type="search" placeholder="ลองค้นหา เช่น ความอดทน, ครอบครัว, รอมฎอน" data-i18n-placeholder="search.placeholder">
+            <button class="button button-teal" type="submit"><span data-i18n="search.button">ค้นหา</span> <span aria-hidden="true">→</span></button>
+          </form>
+          <div class="hero-meta">
+            <span><span class="status-dot"></span> <span data-i18n="hero.searchHint">ค้นหาได้จากหัวข้อและเนื้อหา</span></span>
+            <span class="meta-divider" aria-hidden="true"></span>
+            <span data-i18n="hero.freeHint">อ่านและพิมพ์ได้ฟรี</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="arch arch-outer"></div>
+          <div class="arch arch-inner">
+            <div class="arch-star">۞</div>
+            <div class="arch-rule"></div>
+            <div class="arch-script">خُطْبَةُ<br>الْجُمُعَةِ</div>
+            <span class="arch-caption" data-i18n="hero.archCaption">คำเตือนใจในวันศุกร์</span>
+          </div>
+          <span class="art-spark spark-one">✳</span>
+          <span class="art-spark spark-two">✳</span>
+        </div>
+        <div class="hero-bottom">
+          <div><strong id="hero-count">—</strong><span data-i18n="hero.sermonsInLibrary">คุตบะห์ในคลัง</span></div>
+          <div><strong data-i18n="hero.variety">หลากหลาย</strong><span data-i18n="hero.categories">หมวดหมู่เนื้อหา</span></div>
+          <div><strong>A4 / A3</strong><span data-i18n="hero.printReady">พร้อมจัดพิมพ์</span></div>
+        </div>
+      </section>
+
+      <section class="category-section section-wrap" id="categories" aria-labelledby="category-title">
+        <div class="section-heading compact-heading">
+          <div>
+            <p class="eyebrow" data-i18n="category.eyebrow">เลือกหัวข้อที่สนใจ</p>
+            <h2 id="category-title" data-i18n="category.title">ค้นหาตามหมวดหมู่</h2>
+          </div>
+          <button class="text-button" type="button" id="show-all-categories"><span data-i18n="category.showAll">ดูคุตบะห์ทั้งหมด</span> <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="category-list" id="category-list" aria-label="หมวดหมู่คุตบะห์" data-i18n-aria="category.aria"></div>
+      </section>
+
+      <section class="library-section section-wrap" id="library" aria-labelledby="library-title">
+        <div class="section-heading library-heading">
+          <div>
+            <p class="eyebrow" data-i18n="library.eyebrow">คลังเนื้อหาของเรา</p>
+            <h2 id="library-title" data-i18n="library.title">คุตบะห์สำหรับวันศุกร์</h2>
+            <p class="section-subtitle" data-i18n="library.subtitle">เลือกอ่าน แบ่งปัน และนำไปปรับใช้ให้เหมาะกับชุมชนของคุณ</p>
+          </div>
+          <label class="sort-control">
+            <span data-i18n="sort.label">เรียงตาม</span>
+            <select id="sort-select" aria-label="เรียงลำดับคุตบะห์" data-i18n-aria="sort.aria">
+              <option value="newest" data-i18n="sort.newest">ใหม่ล่าสุด</option>
+              <option value="oldest" data-i18n="sort.oldest">เก่าที่สุด</option>
+              <option value="title" data-i18n="sort.title">ชื่อเรื่อง ก–ฮ</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="filter-row">
+          <div class="filter-label"><span class="filter-icon" aria-hidden="true">☷</span> <span data-i18n="filter.label">หมวดหมู่</span></div>
+          <div class="filter-chips" id="filter-chips" aria-label="กรองตามหมวดหมู่" data-i18n-aria="filter.aria"></div>
+          <span class="result-count" id="result-count" aria-live="polite"></span>
+        </div>
+        <div class="backend-notice" id="backend-notice" role="status" hidden>
+          <span data-i18n="backend.demoNotice">โหมดตัวอย่าง: ข้อมูลที่เพิ่มจะอยู่เฉพาะในเบราว์เซอร์เครื่องนี้</span>
+        </div>
+        <div class="library-status" id="library-status" role="status" aria-live="polite" hidden>
+          <p id="library-status-text"></p>
+          <button class="button button-outline" id="retry-load" type="button" hidden data-i18n="state.retry">ลองอีกครั้ง</button>
+        </div>
+        <div class="sermon-grid" id="sermon-grid"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">⌕</div>
+          <h3 id="empty-title" data-i18n="empty.title">ยังไม่พบคุตบะห์ที่ตรงกับการค้นหา</h3>
+          <p id="empty-description" data-i18n="empty.description">ลองเปลี่ยนคำค้นหรือเลือกหมวดหมู่อื่น</p>
+          <button class="button button-outline" id="clear-filters" type="button" data-i18n="empty.clear">ล้างตัวกรอง</button>
+        </div>
+      </section>
+
+      <section class="contribute-section section-wrap" id="about">
+        <div class="contribute-card">
+          <div class="contribute-decoration" aria-hidden="true">۞</div>
+          <div class="contribute-copy">
+            <p class="eyebrow" data-i18n="contribute.eyebrow">ร่วมเป็นส่วนหนึ่งของคลัง</p>
+            <h2 data-i18n="contribute.title">มีคุตบะห์ดี ๆ อยากแบ่งปันไหม?</h2>
+            <p data-i18n="contribute.description">ส่งเนื้อหาของคุณเพื่อแบ่งปันความรู้และเป็นประโยชน์แก่พี่น้องในชุมชน</p>
+          </div>
+          <button class="button button-cream" type="button" data-open-submit><span data-i18n="contribute.button">ส่งคุตบะห์ของคุณ</span> <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#">
+        <span class="brand-mark" aria-hidden="true">خ</span>
+        <span class="brand-copy"><strong data-i18n="brand.name">คุตบะห์</strong><span data-i18n="brand.tagline">คลังคุตบะห์วันศุกร์</span></span>
+      </a>
+      <p data-i18n="footer.description">แบ่งปันความรู้ด้วยความจริงใจ เพื่อประโยชน์ของชุมชน</p>
+      <span class="footer-note" data-i18n="footer.note">อ่าน · เรียนรู้ · แบ่งปัน</span>
+    </footer>
+
+    <dialog class="content-dialog" id="detail-dialog" aria-labelledby="detail-title">
+      <button class="dialog-close" type="button" data-close-dialog aria-label="ปิดหน้าต่าง" data-i18n-aria="dialog.close">×</button>
+      <article id="detail-content"></article>
+    </dialog>
+
+    <dialog class="content-dialog submit-dialog" id="submit-dialog" aria-labelledby="submit-title">
+      <button class="dialog-close" type="button" data-close-dialog aria-label="ปิดหน้าต่าง" data-i18n-aria="dialog.close">×</button>
+      <div class="dialog-heading">
+        <p class="eyebrow" data-i18n="submit.eyebrow">แบ่งปันความรู้</p>
+        <h2 id="submit-title" data-i18n="submit.title">ส่งคุตบะห์เข้าคลัง</h2>
+        <p id="submit-description" data-i18n="submit.description">กรอกข้อมูลและเนื้อหาให้ครบถ้วน คุตบะห์ที่บันทึกจะปรากฏในคลังบนอุปกรณ์นี้</p>
+      </div>
+      <form class="submit-form" id="submit-form">
+        <label><span><span data-i18n="form.title">ชื่อคุตบะห์</span> <span class="required">*</span></span>
+          <input name="title" type="text" required maxlength="120" placeholder="เช่น ความอดทนในวันที่ยากลำบาก" data-i18n-placeholder="form.titlePlaceholder">
+        </label>
+        <div class="form-two-col">
+          <label><span><span data-i18n="form.category">หมวดหมู่</span> <span class="required">*</span></span>
+            <select name="category" required></select>
+          </label>
+          <label><span data-i18n="form.author">ผู้เรียบเรียง</span>
+            <input name="author" type="text" maxlength="80" placeholder="ชื่อผู้เขียน" data-i18n-placeholder="form.authorPlaceholder">
+          </label>
+        </div>
+        <label><span data-i18n="form.summary">คำเกริ่นนำ</span>
+          <textarea name="summary" rows="2" maxlength="240" placeholder="อธิบายเนื้อหาโดยย่อ" data-i18n-placeholder="form.summaryPlaceholder"></textarea>
+        </label>
+        <fieldset class="writing-mode-fieldset">
+          <legend data-i18n="template.modeHeading">รูปแบบการเขียน</legend>
+          <div class="writing-mode-options" role="radiogroup" aria-label="เลือกรูปแบบการเขียน" data-i18n-aria="template.modeHeading">
+            <label class="mode-option">
+              <input type="radio" name="writingMode" value="template" checked>
+              <span data-i18n="template.modeStandard">แม่แบบมาตรฐาน</span>
+            </label>
+            <label class="mode-option">
+              <input type="radio" name="writingMode" value="free">
+              <span data-i18n="template.modeFree">ข้อความอิสระ / นำเข้าไฟล์</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="writing-template" id="template-fields" aria-label="แบบฟอร์มมาตรฐาน" data-i18n-aria="template.modeStandard">
+          <p class="template-instructions" data-i18n="template.instructions">กรอกเนื้อหาตามลำดับ ระบบจะจัดหัวข้อให้เป็นรูปแบบเดียวกันเมื่อบันทึก</p>
+          <section class="template-section">
+            <h3><span class="section-number" aria-hidden="true">01</span><span data-i18n="template.firstHeading">คุตบะห์ที่หนึ่ง</span></h3>
+            <label><span><span data-i18n="template.openingLabel">บทเปิดและคำเตือนให้ยำเกรงอัลลอฮ์</span> <span class="required">*</span></span>
+              <textarea name="opening" rows="3" required placeholder="เกริ่นนำและเชื่อมเข้าสู่หัวข้อ" data-i18n-placeholder="template.openingPlaceholder"></textarea>
+            </label>
+            <label><span><span data-i18n="template.mainLabel">ประเด็นหลักและคำอธิบาย</span> <span class="required">*</span></span>
+              <textarea name="mainPoint" rows="5" required placeholder="อธิบายหัวข้อและสาระสำคัญให้ชัดเจน" data-i18n-placeholder="template.mainPlaceholder"></textarea>
+            </label>
+            <label><span data-i18n="template.evidenceLabel">หลักฐานจากอัลกุรอานหรือหะดีษ</span>
+              <textarea name="evidence" rows="3" placeholder="ระบุข้อความหลักฐานและคำอธิบาย (ถ้ามี)" data-i18n-placeholder="template.evidencePlaceholder"></textarea>
+            </label>
+            <label><span><span data-i18n="template.actionsLabel">บทเรียนและแนวทางนำไปปฏิบัติ</span> <span class="required">*</span></span>
+              <textarea name="actions" rows="3" required placeholder="สรุปข้อคิดหรือสิ่งที่ผู้ฟังนำไปทำได้" data-i18n-placeholder="template.actionsPlaceholder"></textarea>
+            </label>
+            <label><span data-i18n="template.closingLabel">บทสรุปคุตบะห์ที่หนึ่ง</span>
+              <textarea name="closing" rows="2" placeholder="สรุปใจความหรือเชื่อมไปยังคุตบะห์ที่สอง" data-i18n-placeholder="template.closingPlaceholder"></textarea>
+            </label>
+          </section>
+          <section class="template-section second-template-section">
+            <h3><span class="section-number" aria-hidden="true">02</span><span data-i18n="template.secondHeading">คุตบะห์ที่สอง</span></h3>
+            <label><span><span data-i18n="template.reminderLabel">คำเตือนใจและสรุปสาระสำคัญ</span> <span class="required">*</span></span>
+              <textarea name="secondReminder" rows="3" required placeholder="ย้ำข้อคิดสำคัญอย่างกระชับ" data-i18n-placeholder="template.reminderPlaceholder"></textarea>
+            </label>
+            <label><span data-i18n="template.duaLabel">ดุอาอ์</span>
+              <textarea name="dua" rows="3" placeholder="เขียนดุอาอ์ปิดท้าย (ถ้ามี)" data-i18n-placeholder="template.duaPlaceholder"></textarea>
+            </label>
+          </section>
+          <section class="template-preview" aria-label="ตัวอย่างรูปแบบคุตบะห์" data-i18n-aria="template.previewTitle">
+            <h3 data-i18n="template.previewTitle">ตัวอย่างรูปแบบหลังบันทึก</h3>
+            <pre id="template-preview-content" data-i18n="template.previewHint">กรอกเนื้อหาเพื่อดูตัวอย่างการจัดลำดับ</pre>
+          </section>
+        </fieldset>
+
+        <fieldset class="free-text-fields" id="free-text-fields" disabled hidden>
+          <label><span><span data-i18n="form.first">คุตบะห์ที่หนึ่ง</span> <span class="required">*</span></span>
+            <textarea name="first" rows="7" required placeholder="เขียนเนื้อหาคุตบะห์ที่หนึ่งที่นี่" data-i18n-placeholder="form.firstPlaceholder"></textarea>
+          </label>
+          <label><span data-i18n="form.second">คุตบะห์ที่สอง</span>
+            <textarea name="second" rows="5" placeholder="เขียนเนื้อหาคุตบะห์ที่สอง (ถ้ามี)" data-i18n-placeholder="form.secondPlaceholder"></textarea>
+          </label>
+          <label class="file-import">
+            <span class="file-import-title" data-i18n="form.importTitle">นำเข้าเนื้อหาจากไฟล์ข้อความ</span>
+            <span class="file-import-help" data-i18n="form.importHelp">รองรับ .txt และ .md — เนื้อหาจะถูกเติมในช่องคุตบะห์ที่หนึ่ง</span>
+            <input id="text-file" type="file" accept=".txt,.md,text/plain">
+          </label>
+        </fieldset>
+        <label><span data-i18n="form.references">แหล่งอ้างอิง</span>
+          <textarea name="references" rows="2" placeholder="ระบุอายะฮ์ หะดีษ หรือแหล่งที่มา" data-i18n-placeholder="form.referencesPlaceholder"></textarea>
+        </label>
+        <p class="form-note" id="form-note" data-i18n="form.localNote">ต้นแบบนี้บันทึกข้อมูลไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น ยังไม่ได้ส่งขึ้นเซิร์ฟเวอร์</p>
+        <div class="form-actions">
+          <button class="button button-outline" type="button" data-close-dialog data-i18n="form.cancel">ยกเลิก</button>
+          <button class="button button-dark" type="submit"><span data-i18n="form.save">บันทึกคุตบะห์</span> <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <section class="print-sheet" id="print-sheet" aria-hidden="true"></section>
+  </body>
+</html>

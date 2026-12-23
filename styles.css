@@ -235,6 +235,8 @@ a { color: inherit; text-decoration: none; }
 .footer-brand .brand-copy strong { font-size: 15px; }
 .site-footer > p, .footer-note { color: #89928a; font-size: 10px; }
 .footer-note { letter-spacing: .08em; }
+.footer-admin-link { color: #61766a; font-size: 10px; text-decoration: underline; text-underline-offset: 3px; }
+.footer-admin-link:hover { color: var(--teal-dark); }
 
 .content-dialog {
   width: min(720px, calc(100% - 32px)); max-height: min(88vh, 900px); padding: 38px clamp(23px, 5vw, 48px);
@@ -294,9 +296,64 @@ a { color: inherit; text-decoration: none; }
 .file-import { padding: 12px 14px; border: 1px dashed #cbd5ca; border-radius: 7px; background: #f6f8f3; }
 .file-import-title { color: var(--teal); }
 .file-import-help { margin-top: -6px; color: #879188; font-size: 9px; font-weight: 400; }
+.file-import-status { margin-top: 2px; color: #64776a; font-size: 10px; font-weight: 500; }
+.file-import-status[data-kind="error"] { color: #963f33; }
+.file-import-status[data-kind="success"] { color: #326046; }
 .submit-form input[type="file"] { max-width: 100%; font-size: 10px; font-weight: 400; }
 .form-note { margin: -3px 0 0; color: #858f86; font-size: 10px; }
 .form-actions { display: flex; justify-content: flex-end; gap: 9px; padding-top: 7px; }
+.admin-main { min-height: calc(100vh - 185px); padding: 58px 22px 76px; }
+.admin-container { width: min(860px, 100%); margin: 0 auto; }
+.admin-page-heading { margin: 0 0 28px; }
+.admin-page-heading .eyebrow { margin-bottom: 5px; }
+.admin-page-heading h1 { margin: 0; color: var(--ink); font-size: clamp(28px, 4vw, 38px); font-weight: 500; letter-spacing: -.04em; }
+.admin-page-heading > p:last-child { margin: 8px 0 0; color: #738078; font-size: 12px; }
+.admin-panel { padding: clamp(20px, 4vw, 32px); border: 1px solid #e1e4dc; border-radius: 10px; background: var(--white); box-shadow: 0 12px 30px rgba(32, 58, 45, .05); }
+.admin-panel h2 { margin: 0; color: var(--ink); font-size: 19px; font-weight: 600; }
+.admin-panel .panel-description, .access-denied-panel p, #setup-panel p { margin: 7px 0 20px; color: #77837a; font-size: 11px; }
+.admin-login-form { max-width: 470px; margin-top: 20px; display: grid; gap: 15px; }
+.admin-login-form label { display: grid; gap: 6px; color: #45594f; font-size: 11px; font-weight: 600; }
+.admin-login-form input { width: 100%; padding: 11px 12px; border: 1px solid #dfe2d9; border-radius: 6px; color: #263d34; background: #fff; font: 400 12px var(--font); }
+.admin-login-form button { justify-self: start; min-width: 145px; }
+.admin-message { margin: 0 0 18px; padding: 12px 15px; border: 1px solid #d9e3da; border-radius: 7px; color: #345b45; background: #f0f6ee; font-size: 11px; }
+.admin-message[data-kind="error"] { border-color: #e6cdc5; color: #873e31; background: #fbf0ec; }
+.admin-message[data-kind="success"] { border-color: #d3e2d4; color: #315a3c; background: #eff7ee; }
+.admin-message[data-kind="info"] { border-color: #e3dcc7; color: #705c38; background: #f8f4e9; }
+.access-denied-panel p { margin-bottom: 17px; }
+.admin-dashboard { display: grid; gap: 15px; }
+.admin-dashboard[hidden] { display: none; }
+.admin-toolbar { padding: 13px 15px; display: flex; align-items: end; justify-content: space-between; gap: 15px; border: 1px solid #e1e4dc; border-radius: 8px; background: #fffefa; }
+.admin-filter { min-width: 180px; display: grid; gap: 5px; color: #65756a; font-size: 10px; }
+.admin-filter select { padding: 8px 10px; border: 1px solid #d9ded5; border-radius: 5px; color: var(--ink); background: white; font-size: 11px; }
+.admin-toolbar-actions { display: flex; gap: 8px; }
+.admin-toolbar-actions .button { min-height: 37px; padding: 7px 12px; font-size: 10px; }
+.admin-queue-status { min-height: 22px; margin: 0; color: #78857a; font-size: 10px; }
+.admin-queue { display: grid; gap: 13px; }
+.admin-sermon-card { padding: 20px; border: 1px solid #e2e5dd; border-radius: 9px; background: var(--white); }
+.admin-sermon-header { display: flex; align-items: start; justify-content: space-between; gap: 15px; }
+.admin-sermon-title { margin: 0; color: #203b33; font-size: 17px; font-weight: 600; line-height: 1.5; }
+.admin-sermon-meta { margin: 5px 0 0; color: #8a948c; font-size: 10px; }
+.admin-status-tag { flex: 0 0 auto; padding: 4px 9px; border-radius: 20px; color: #735b2e; background: #f5efdF; font-size: 9px; }
+.admin-status-tag.status-published { color: #356047; background: #eaf3e9; }
+.admin-status-tag.status-rejected { color: #874b40; background: #f8ece8; }
+.admin-sermon-category { margin: 12px 0 4px; color: var(--teal); font-size: 10px; font-weight: 600; }
+.admin-sermon-summary { margin: 8px 0 12px; color: #617068; font-size: 11px; line-height: 1.8; white-space: pre-wrap; }
+.admin-content-details { margin-top: 12px; border-top: 1px solid #eceee8; }
+.admin-content-details > summary { padding-top: 11px; color: var(--teal); font-size: 10px; font-weight: 600; cursor: pointer; }
+.admin-sermon-content { padding-top: 8px; }
+.admin-sermon-content h4 { margin: 13px 0 5px; color: #52665a; font-size: 10px; }
+.admin-sermon-text { margin: 0; padding: 10px; overflow-x: auto; border-radius: 5px; color: #52635a; background: #f6f7f2; font: 11px/1.85 var(--font); white-space: pre-wrap; overflow-wrap: anywhere; }
+.admin-sermon-text.contains-arabic { font-family: "Amiri", serif; text-align: right; }
+.admin-review-actions { margin-top: 17px; padding-top: 13px; display: flex; justify-content: end; gap: 9px; border-top: 1px solid #eceee8; }
+.admin-review-actions .button { min-height: 38px; padding: 7px 13px; font-size: 10px; }
+.danger-button { color: #874b40; border-color: #e1c8c0; }
+.danger-button:hover { border-color: #b97c6d; background: #fbf0ec; }
+.admin-empty { padding: 40px 18px; text-align: center; border: 1px dashed #d7ddd4; border-radius: 8px; }
+.admin-empty h2 { margin: 0 0 5px; font-size: 16px; font-weight: 600; }
+.admin-empty p { margin: 0; color: #7a867d; font-size: 11px; }
+.admin-security-note { margin: 17px 0 0; color: #8b948d; font-size: 9px; }
+.admin-footer { min-height: 82px; }
+.admin-back-link { min-height: 38px; padding: 7px 12px; font-size: 10px; }
 .toast { position: fixed; z-index: 9; left: 50%; bottom: 24px; transform: translate(-50%, 15px); padding: 11px 18px; border-radius: 7px; color: white; background: #214e43; box-shadow: 0 8px 24px rgba(0,0,0,.16); font-size: 12px; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
 .toast.show { transform: translate(-50%, 0); opacity: 1; }
 
@@ -363,6 +420,12 @@ a { color: inherit; text-decoration: none; }
   .footer-note { font-size: 8px; }
   .content-dialog { padding: 36px 20px 24px; }
   .form-two-col { grid-template-columns: 1fr; }
+  .admin-main { padding: 38px 18px 55px; }
+  .admin-toolbar { align-items: stretch; flex-direction: column; }
+  .admin-filter { min-width: 0; }
+  .admin-toolbar-actions { justify-content: end; }
+  .admin-sermon-header { flex-direction: column; }
+  .admin-review-actions { flex-wrap: wrap; }
   .template-section { padding: 12px; }
   .writing-mode-options { display: grid; }
   .print-options { align-items: stretch; }

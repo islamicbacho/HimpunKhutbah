@@ -142,6 +142,7 @@
       </a>
       <p data-i18n="footer.description">แบ่งปันความรู้ด้วยความจริงใจ เพื่อประโยชน์ของชุมชน</p>
       <span class="footer-note" data-i18n="footer.note">อ่าน · เรียนรู้ · แบ่งปัน</span>
+      <a class="footer-admin-link" href="/admin" data-i18n="footer.admin">สำหรับผู้ตรวจสอบ</a>
     </footer>
 
     <dialog class="content-dialog" id="detail-dialog" aria-labelledby="detail-title">
@@ -185,6 +186,13 @@
           </div>
         </fieldset>
 
+        <label class="file-import">
+          <span class="file-import-title" data-i18n="form.importTitle">นำเข้าไฟล์ PDF, Word หรือข้อความ</span>
+          <span class="file-import-help" data-i18n="form.importHelp">รองรับ .pdf, .docx, .txt และ .md — ระบบจะอ่านข้อความใส่คุตบะห์ที่หนึ่ง</span>
+          <input id="text-file" type="file" accept=".txt,.md,.pdf,.docx,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+          <span class="file-import-status" id="text-file-status" role="status" aria-live="polite" hidden></span>
+        </label>
+
         <fieldset class="writing-template" id="template-fields" aria-label="แบบฟอร์มมาตรฐาน" data-i18n-aria="template.modeStandard">
           <p class="template-instructions" data-i18n="template.instructions">กรอกเนื้อหาตามลำดับ ระบบจะจัดหัวข้อให้เป็นรูปแบบเดียวกันเมื่อบันทึก</p>
           <section class="template-section">
@@ -226,11 +234,6 @@
           </label>
           <label><span data-i18n="form.second">คุตบะห์ที่สอง</span>
             <textarea name="second" rows="5" placeholder="เขียนเนื้อหาคุตบะห์ที่สอง (ถ้ามี)" data-i18n-placeholder="form.secondPlaceholder"></textarea>
-          </label>
-          <label class="file-import">
-            <span class="file-import-title" data-i18n="form.importTitle">นำเข้าเนื้อหาจากไฟล์ข้อความ</span>
-            <span class="file-import-help" data-i18n="form.importHelp">รองรับ .txt และ .md — เนื้อหาจะถูกเติมในช่องคุตบะห์ที่หนึ่ง</span>
-            <input id="text-file" type="file" accept=".txt,.md,text/plain">
           </label>
         </fieldset>
         <label><span data-i18n="form.references">แหล่งอ้างอิง</span>

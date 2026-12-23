@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f5ef">
+    <meta name="description" content="หน้าผู้ตรวจสอบคุตบะห์">
+    <title>ผู้ตรวจสอบคุตบะห์ — คุตบะห์</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="backend-config.js"></script>
+    <script type="module" src="admin.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="คุตบะห์ กลับหน้าแรก">
+        <span class="brand-mark" aria-hidden="true">خ</span>
+        <span class="brand-copy">
+          <strong data-i18n="brand">คุตบะห์</strong>
+          <span data-i18n="brand.tagline">คลังคุตบะห์วันศุกร์</span>
+        </span>
+      </a>
+      <label class="language-control">
+        <span class="sr-only" data-i18n="language">เลือกภาษา</span>
+        <select id="language-select" aria-label="เลือกภาษา">
+          <option value="th">ไทย</option>
+          <option value="ms">Bahasa Melayu</option>
+        </select>
+      </label>
+      <a class="button button-outline admin-back-link" href="/" data-i18n="back">กลับหน้าคลัง</a>
+    </header>
+
+    <main class="admin-main">
+      <div class="admin-container">
+        <div class="admin-page-heading">
+          <p class="eyebrow" data-i18n="eyebrow">พื้นที่สำหรับผู้ตรวจสอบ</p>
+          <h1 data-i18n="title">ตรวจสอบคุตบะห์</h1>
+          <p data-i18n="description">เข้าสู่ระบบด้วยบัญชีที่ผู้ดูแลเพิ่มสิทธิ์ไว้ เพื่อพิจารณาคุตบะห์ก่อนเผยแพร่</p>
+        </div>
+
+        <div class="admin-message" id="admin-message" role="status" aria-live="polite" hidden></div>
+
+        <section class="admin-panel" id="setup-panel" hidden>
+          <h2 data-i18n="setup.title">ยังไม่ได้ตั้งค่าระบบ</h2>
+          <p data-i18n="setup.description">ไม่พบการตั้งค่า Supabase กรุณาตรวจสอบการเชื่อมต่อก่อนใช้งาน</p>
+        </section>
+
+        <section class="admin-panel admin-login-panel" id="login-panel">
+          <h2 data-i18n="login.title">เข้าสู่ระบบผู้ตรวจสอบ</h2>
+          <p class="panel-description" data-i18n="login.description">บัญชีผู้ตรวจสอบต้องได้รับสิทธิ์จากเจ้าของโปรเจกต์ก่อน</p>
+          <form id="login-form" class="admin-login-form">
+            <label>
+              <span data-i18n="login.email">อีเมล</span>
+              <input name="email" type="email" autocomplete="username" required>
+            </label>
+            <label>
+              <span data-i18n="login.password">รหัสผ่าน</span>
+              <input name="password" type="password" autocomplete="current-password" required>
+            </label>
+            <button class="button button-dark" id="login-button" type="submit">
+              <span data-i18n="login.submit">เข้าสู่ระบบ</span>
+            </button>
+          </form>
+        </section>
+
+        <section class="admin-panel access-denied-panel" id="access-denied" hidden>
+          <h2 data-i18n="access.title">บัญชีนี้ยังไม่มีสิทธิ์ผู้ตรวจสอบ</h2>
+          <p data-i18n="access.description">ติดต่อเจ้าของระบบให้เพิ่มบัญชีนี้เป็นผู้ตรวจสอบ แล้วเข้าสู่ระบบอีกครั้ง</p>
+          <button class="button button-outline" id="denied-signout" type="button" data-i18n="logout">ออกจากระบบ</button>
+        </section>
+
+        <section class="admin-dashboard" id="moderator-panel" hidden>
+          <div class="admin-toolbar">
+            <label class="admin-filter">
+              <span data-i18n="queue.label">แสดงรายการ</span>
+              <select id="queue-filter">
+                <option value="pending" data-i18n="status.pending">รอตรวจสอบ</option>
+                <option value="published" data-i18n="status.published">เผยแพร่แล้ว</option>
+                <option value="rejected" data-i18n="status.rejected">ไม่อนุมัติ</option>
+              </select>
+            </label>
+            <div class="admin-toolbar-actions">
+              <button class="button button-outline" id="refresh-queue" type="button" data-i18n="queue.refresh">รีเฟรช</button>
+              <button class="button button-outline" id="signout-button" type="button" data-i18n="logout">ออกจากระบบ</button>
+            </div>
+          </div>
+          <p class="admin-queue-status" id="queue-status" role="status" aria-live="polite"></p>
+          <div class="admin-queue" id="admin-queue"></div>
+          <div class="admin-empty" id="admin-empty" hidden>
+            <h2 data-i18n="queue.emptyTitle">ไม่มีรายการในหมวดนี้</h2>
+            <p data-i18n="queue.emptyDescription">เมื่อมีคุตบะห์ส่งเข้ามา รายการจะแสดงที่นี่</p>
+          </div>
+        </section>
+
+        <p class="admin-security-note" data-i18n="securityNote">สิทธิ์ตรวจสอบถูกควบคุมโดย Supabase RLS ไม่ใช่เพียงการซ่อนปุ่มบนหน้านี้</p>
+      </div>
+    </main>
+
+    <footer class="site-footer admin-footer">
+      <a class="brand footer-brand" href="/">
+        <span class="brand-mark" aria-hidden="true">خ</span>
+        <span class="brand-copy"><strong data-i18n="brand">คุตบะห์</strong><span data-i18n="brand.tagline">คลังคุตบะห์วันศุกร์</span></span>
+      </a>
+      <span class="footer-note" data-i18n="footer.note">อ่าน · เรียนรู้ · แบ่งปัน</span>
+    </footer>
+  </body>
+</html>

@@ -62,6 +62,7 @@ const translations = {
     "contribute.button": "ส่งคุตบะห์ของคุณ",
     "footer.description": "แบ่งปันความรู้ด้วยความจริงใจ เพื่อประโยชน์ของชุมชน",
     "footer.note": "อ่าน · เรียนรู้ · แบ่งปัน",
+    "footer.admin": "สำหรับผู้ตรวจสอบ",
     "dialog.close": "ปิดหน้าต่าง",
     "submit.eyebrow": "แบ่งปันความรู้",
     "submit.title": "ส่งคุตบะห์เข้าคลัง",
@@ -81,8 +82,18 @@ const translations = {
     "form.secondPlaceholder": "เขียนเนื้อหาคุตบะห์ที่สอง (ถ้ามี)",
     "form.references": "แหล่งอ้างอิง",
     "form.referencesPlaceholder": "ระบุอายะฮ์ หะดีษ หรือแหล่งที่มา",
-    "form.importTitle": "นำเข้าเนื้อหาจากไฟล์ข้อความ",
-    "form.importHelp": "รองรับ .txt และ .md — เนื้อหาจะถูกเติมในช่องคุตบะห์ที่หนึ่ง",
+    "form.importTitle": "นำเข้าไฟล์ PDF, Word หรือข้อความ",
+    "form.importHelp": "รองรับ .pdf, .docx, .txt และ .md ระบบจะอ่านข้อความใส่คุตบะห์ที่หนึ่งและเปลี่ยนเป็นโหมดข้อความอิสระ ไฟล์ต้นฉบับไม่ถูกเก็บ",
+    "import.loading": "กำลังอ่านข้อความจากไฟล์…",
+    "import.reading": "กำลังอ่านไฟล์…",
+    "import.success": "นำเข้าข้อความจาก {name} แล้ว ตรวจทานก่อนบันทึกได้เลย",
+    "import.error.unsupported": "รองรับเฉพาะ PDF, Word (.docx), TXT และ MD ไฟล์ Word .doc กรุณาบันทึกเป็น .docx",
+    "import.error.tooLarge": "ไฟล์ใหญ่เกินไป ขนาดสูงสุด 15 MB",
+    "import.error.tooManyPages": "PDF มีจำนวนหน้าเกิน 100 หน้า กรุณาแบ่งไฟล์แล้วลองใหม่",
+    "import.error.noText": "ไม่พบข้อความในไฟล์ PDF อาจเป็นเอกสารสแกนภาพซึ่งต้องใช้ OCR",
+    "import.error.tooLong": "ข้อความยาวเกินกำหนด กรุณาแบ่งคุตบะห์เป็นหลายส่วน",
+    "import.error.parser": "โหลดเครื่องมืออ่านเอกสารไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง",
+    "import.error.read": "อ่านไฟล์ไม่สำเร็จ ไฟล์อาจเสียหายหรือมีรหัสผ่าน",
     "form.localNote": "ต้นแบบนี้บันทึกข้อมูลไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น ยังไม่ได้ส่งขึ้นเซิร์ฟเวอร์",
     "form.remoteNote": "คุตบะห์ที่ส่งจะอยู่ในสถานะรอตรวจสอบ และจะแสดงในคลังหลังผู้ดูแลอนุมัติ",
     "form.configurationNote": "กรุณาใส่ Supabase Project URL และ anon key ใน backend-config.js ก่อนใช้งานระบบกลาง",
@@ -205,6 +216,7 @@ const translations = {
     "contribute.button": "Hantar khutbah anda",
     "footer.description": "Berkongsi ilmu dengan ikhlas demi manfaat masyarakat",
     "footer.note": "Baca · Pelajari · Kongsi",
+    "footer.admin": "Untuk penyemak",
     "dialog.close": "Tutup tetingkap",
     "submit.eyebrow": "Kongsi ilmu",
     "submit.title": "Hantar khutbah ke koleksi",
@@ -224,8 +236,18 @@ const translations = {
     "form.secondPlaceholder": "Tulis kandungan khutbah kedua (pilihan)",
     "form.references": "Rujukan",
     "form.referencesPlaceholder": "Nyatakan ayat al-Quran, hadis atau sumber",
-    "form.importTitle": "Import kandungan daripada fail teks",
-    "form.importHelp": "Format .txt dan .md — kandungan akan dimasukkan ke ruang khutbah pertama",
+    "form.importTitle": "Import fail PDF, Word atau teks",
+    "form.importHelp": "Menyokong .pdf, .docx, .txt dan .md. Teks akan dimasukkan ke khutbah pertama dan mod teks bebas dipilih. Fail asal tidak disimpan.",
+    "import.loading": "Sedang mengekstrak teks daripada fail…",
+    "import.reading": "Sedang membaca fail…",
+    "import.success": "Teks daripada {name} telah diimport. Semak kandungan sebelum menyimpan.",
+    "import.error.unsupported": "Hanya PDF, Word (.docx), TXT dan MD disokong. Simpan fail Word .doc sebagai .docx.",
+    "import.error.tooLarge": "Fail terlalu besar. Saiz maksimum ialah 15 MB.",
+    "import.error.tooManyPages": "PDF melebihi 100 halaman. Bahagikan fail dan cuba lagi.",
+    "import.error.noText": "Tiada teks ditemui dalam PDF. Dokumen imbasan memerlukan OCR.",
+    "import.error.tooLong": "Teks melebihi had. Bahagikan khutbah kepada beberapa bahagian.",
+    "import.error.parser": "Alat pembaca dokumen gagal dimuatkan. Semak internet dan cuba lagi.",
+    "import.error.read": "Fail gagal dibaca. Fail mungkin rosak atau dilindungi kata laluan.",
     "form.localNote": "Prototaip ini hanya menyimpan data dalam pelayar pada peranti ini; data belum dihantar ke pelayan.",
     "form.remoteNote": "Khutbah yang dihantar akan menunggu semakan dan hanya dipaparkan selepas diluluskan.",
     "form.configurationNote": "Masukkan Supabase Project URL dan anon key dalam backend-config.js sebelum menggunakan koleksi pusat.",
@@ -923,15 +945,130 @@ document.querySelector("#submit-form").addEventListener("submit", async (event) 
   document.querySelector("#library").scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
-document.querySelector("#text-file").addEventListener("change", async (event) => {
-  const [file] = event.currentTarget.files || [];
-  if (!file) return;
+const MAX_IMPORT_BYTES = 15 * 1024 * 1024;
+const MAX_IMPORT_CHARS = 95000;
+const MAX_PDF_PAGES = 100;
+let pdfJsPromise;
+let mammothPromise;
+
+function importError(code) {
+  const error = new Error(code);
+  error.importCode = code;
+  return error;
+}
+
+function showImportStatus(message, kind = "info") {
+  const status = document.querySelector("#text-file-status");
+  status.textContent = message;
+  status.dataset.kind = kind;
+  status.hidden = !message;
+}
+
+function loadPdfJs() {
+  if (!pdfJsPromise) {
+    pdfJsPromise = import("https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.mjs")
+      .then((pdfjs) => {
+        pdfjs.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.worker.mjs";
+        return pdfjs;
+      })
+      .catch(() => {
+        pdfJsPromise = null;
+        throw importError("parser");
+      });
+  }
+  return pdfJsPromise;
+}
+
+function loadMammoth() {
+  if (window.mammoth) return Promise.resolve(window.mammoth);
+  if (!mammothPromise) {
+    mammothPromise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://cdn.jsdelivr.net/npm/mammoth@1.13.1/mammoth.browser.min.js";
+      script.async = true;
+      script.onload = () => window.mammoth ? resolve(window.mammoth) : reject(importError("parser"));
+      script.onerror = () => reject(importError("parser"));
+      document.head.append(script);
+    }).catch((error) => {
+      mammothPromise = null;
+      throw error.importCode ? error : importError("parser");
+    });
+  }
+  return mammothPromise;
+}
+
+async function extractPdfText(file) {
+  const pdfjs = await loadPdfJs();
+  const loadingTask = pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) });
+  const documentProxy = await loadingTask.promise;
   try {
-    const text = await file.text();
-    document.querySelector('[name="first"]').value = text;
-    showToast(t("toast.imported").replace("{name}", file.name));
-  } catch {
-    showToast(t("toast.importFailed"));
+    if (documentProxy.numPages > MAX_PDF_PAGES) throw importError("tooManyPages");
+    const pageTexts = [];
+    for (let pageNumber = 1; pageNumber <= documentProxy.numPages; pageNumber += 1) {
+      const page = await documentProxy.getPage(pageNumber);
+      const content = await page.getTextContent();
+      const pageText = content.items
+        .map((item) => `${item.str || ""}${item.hasEOL ? "\n" : " "}`)
+        .join("")
+        .replace(/[ \t]+\n/g, "\n")
+        .trim();
+      if (pageText) pageTexts.push(pageText);
+      page.cleanup();
+    }
+    return pageTexts.join("\n\n");
+  } finally {
+    await loadingTask.destroy();
+  }
+}
+
+async function extractDocxText(file) {
+  const mammoth = await loadMammoth();
+  const result = await mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
+  return result.value || "";
+}
+
+async function extractUploadedText(file) {
+  const extension = file.name.split(".").pop().toLowerCase();
+  if (!["txt", "md", "pdf", "docx"].includes(extension)) throw importError("unsupported");
+  if (file.size > MAX_IMPORT_BYTES) throw importError("tooLarge");
+  if (file.size === 0) throw importError("read");
+  if (extension === "pdf") return extractPdfText(file);
+  if (extension === "docx") return extractDocxText(file);
+  return file.text();
+}
+
+document.querySelector("#text-file").addEventListener("change", async (event) => {
+  const input = event.currentTarget;
+  const [file] = input.files || [];
+  if (!file) return;
+
+  const submitButton = submitForm.querySelector('[type="submit"]');
+  const submitLabel = submitButton.querySelector('[data-i18n="form.save"]');
+  input.disabled = true;
+  submitButton.disabled = true;
+  submitButton.setAttribute("aria-busy", "true");
+  submitLabel.textContent = t("import.reading");
+  showImportStatus(t("import.loading"));
+
+  try {
+    const importedText = (await extractUploadedText(file)).trim();
+    if (!importedText) throw importError("noText");
+    if (importedText.length > MAX_IMPORT_CHARS) throw importError("tooLong");
+
+    setWritingMode("free");
+    const firstKhutbah = submitForm.querySelector('[name="first"]');
+    firstKhutbah.value = importedText;
+    firstKhutbah.dispatchEvent(new Event("input", { bubbles: true }));
+    showImportStatus(t("import.success").replace("{name}", file.name), "success");
+  } catch (error) {
+    const code = error.importCode || "read";
+    showImportStatus(t(`import.error.${code}`), "error");
+  } finally {
+    input.disabled = false;
+    input.value = "";
+    submitButton.disabled = false;
+    submitButton.removeAttribute("aria-busy");
+    submitLabel.textContent = t("form.save");
   }
 });
 
